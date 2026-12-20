@@ -1,0 +1,12 @@
+digraph lab {
+ graph [rankdir=TB,bgcolor="#f8fafc",pad=.35,nodesep=.25,ranksep=.6,fontname="DejaVu Sans",label="ENTERPRISE SOC HOMELAB  |  Logical network topology",labelloc=t,fontsize=18,fontcolor="#18283d"];
+ node [shape=box,style="rounded,filled",color="#8ba1b5",fillcolor="#ffffff",fontname="DejaVu Sans",fontsize=11,margin=".20,.14",fontcolor="#18283d"];
+ edge [color="#64748b",arrowhead=none,penwidth=1.5];
+ up [label="Internet / upstream network\nVMware NAT · VMnet8",fillcolor="#e2e8f0"];
+ fw [label="FW01 · pfSense CE\nWAN em0 · DHCP\nStateful IPv4 firewall",fillcolor="#164e63",fontcolor="white",color="#164e63",penwidth=2];
+ mg [label="MANAGEMENT\nVMnet2 · em1\n10.10.10.0/24\nGW 10.10.10.1\nWindows admin host .10",fillcolor="#dbeafe"];
+ se [label="SERVERS\nVMnet3 · em2\n10.10.20.0/24\nGW 10.10.20.1\nDC01 .10 (planned)",fillcolor="#dcfce7"];
+ wo [label="WORKSTATIONS\nVMnet4 · em3\n10.10.30.0/24\nGW 10.10.30.1\nDHCP .100–.200 (configured)",fillcolor="#fef3c7"];
+ so [label="SOC\nVMnet5 · em4\n10.10.40.0/24\nGW 10.10.40.1\nWAZUH01 .10 (planned)",fillcolor="#ede9fe"];
+ up -> fw; fw -> {mg se wo so}; {rank=same; mg se wo so}
+}

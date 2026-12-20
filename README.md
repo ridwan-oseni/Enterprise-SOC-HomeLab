@@ -1,0 +1,50 @@
+# Enterprise SOC HomeLab
+
+**Ridwan Oseni | Cybersecurity · Network Security · Security Operations**
+
+An ongoing VMware-based enterprise-style security lab, designed to develop practical skills in segmented network infrastructure, stateful firewall administration, identity management, endpoint monitoring and incident investigation.
+
+**Status:** active build — network foundations and initial IPv4 policies configured; management hardening, WAN review and end-to-end testing pending. Last documented: 20 December 2026.
+
+![Logical network architecture](architecture/network-topology.png)
+
+## Project objectives
+
+- Build separate management, server, workstation and SOC networks.
+- Use pfSense to control routed traffic with specific service exceptions, logging and default deny.
+- Deploy Windows Server Active Directory, domain-joined endpoints and Wazuh SIEM.
+- Validate permitted and denied flows, then practise authorised monitoring and investigations.
+
+## Implementation journal
+
+| Milestone | Status | Documentation |
+|---|---|---|
+| Lab planning and VMware networking | Configured | [01 — Planning](docs/01-lab-planning.md) |
+| pfSense deployment and initial management connectivity | Verified | [02 — Installation](docs/02-pfsense-installation.md) |
+| Network interfaces | Configured | [03 — Segmentation](docs/03-network-segmentation.md) |
+| Workstation DHCP and Kea selection | Configured; lease test pending | [04 — DHCP](docs/04-dhcp-configuration.md) |
+| IP/port aliases and initial routed policies | Configured; traffic tests pending | [05 — Firewall policies](docs/05-firewall-security-policies.md) |
+| Management hardening, WAN review and configuration backup | In progress / pending | [06 — Next steps](docs/06-next-steps.md) |
+| Windows Server and Active Directory | Planned | [Roadmap](docs/06-next-steps.md) |
+| Windows endpoints, Wazuh and monitoring | Planned | [Roadmap](docs/06-next-steps.md) |
+
+## Evidence highlights
+
+Initial management reachability was verified from Windows: four ICMP replies with zero packet loss, followed by a successful TCP/443 connection. See [connectivity results](testing/connectivity-tests.md).
+
+![Server firewall policy](screenshots/firewall/06-servers-rules.png)
+
+The SERVERS policy contains a DNS exception, two disabled future Wazuh rules, a logged RFC1918 block, and a restricted HTTP/HTTPS pass rule. This screenshot demonstrates configured rule order, not proof of successful enforcement. See the [validation plan](testing/firewall-validation.md).
+
+## Repository guide
+
+- [Architecture and addressing](architecture/ip-addressing.md)
+- [Troubleshooting journal](docs/troubleshooting.md)
+- [Change history](CHANGELOG.md)
+- [Evidence index](screenshots/README.md)
+
+## Publication and security
+
+Only selected, sanitised lab evidence is included. No passwords, configuration XML backups, agent keys or public IPs are intended for publication. Private virtual lab addressing is retained for reproducibility. All practical security testing is restricted to my authorised lab. This is a learning project, not a production implementation.
+
+[My cybersecurity portfolio](https://ridwan-oseni.github.io/PORTFOLIO/)
