@@ -1,0 +1,24 @@
+# Sensitive configuration backups
+config.xml
+config-*.xml
+
+# Credentials and secrets
+*.pem
+*.key
+*.pfx
+*.p12
+.env
+.env.*
+private/
+secrets/
+
+# VMware virtual machine files
+*.vmdk
+*.vmem
+*.vmss
+*.vmsn
+*.iso
+
+# Operating system files
+.DS_Store
+Thumbs.db
