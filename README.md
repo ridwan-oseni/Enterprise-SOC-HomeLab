@@ -4,7 +4,7 @@
 
 An ongoing VMware-based enterprise-style security lab, designed to develop practical skills in segmented network infrastructure, stateful firewall administration, identity management, endpoint monitoring and incident investigation.
 
-**Status:** active build — network foundations and initial IPv4 policies configured; management hardening, WAN review and end-to-end testing pending. Last documented: 20 December 2026.
+**Status:** active build — network foundations and initial IPv4 policies configured; management access retested and baseline backup saved; full enforcement testing pending. Last documented: 21 December 2026.
 
 ![Logical network architecture](architecture/network-topology.png)
 
@@ -24,7 +24,7 @@ An ongoing VMware-based enterprise-style security lab, designed to develop pract
 | Network interfaces | Configured | [03 — Segmentation](docs/03-network-segmentation.md) |
 | Workstation DHCP and Kea selection | Configured; lease test pending | [04 — DHCP](docs/04-dhcp-configuration.md) |
 | IP/port aliases and initial routed policies | Configured; traffic tests pending | [05 — Firewall policies](docs/05-firewall-security-policies.md) |
-| Management hardening, WAN review and configuration backup | In progress / pending | [06 — Next steps](docs/06-next-steps.md) |
+| Management hardening and baseline backup | Configured; HTTPS verified; negative tests pending | [Firewall baseline](docs/07-firewall-baseline.md) |
 | Windows Server and Active Directory | Planned | [Roadmap](docs/06-next-steps.md) |
 | Windows endpoints, Wazuh and monitoring | Planned | [Roadmap](docs/06-next-steps.md) |
 
