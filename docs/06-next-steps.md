@@ -1,14 +1,19 @@
 # 06 — Roadmap and next steps
 
-## Immediate: finish perimeter and management configuration
+## Firewall baseline and outstanding checks
 
-- [ ] Add explicit ADMIN_HOST → LAN address TCP/443 and verify fresh management session.
-- [ ] Review all LAN rules; retain anti-lockout until a tested replacement and console recovery are available.
+- [x] Add explicit ADMIN_HOST → LAN address TCP/443 and verify fresh management session.
+- [x] Disable broad default LAN IPv4 and IPv6 passes.
+- [ ] Confirm anti-lockout rule is absent after the change and test non-admin management denial; retain console recovery.
 - [ ] Confirm required administrative access to DC01 and WAZUH01, with narrowly scoped ports.
 - [ ] Review WAN reserved-network settings for VMware private NAT and verify no incoming management exposure.
 - [ ] Check DNS Resolver, NTP, outbound NAT, IPv6 and state handling.
-- [ ] Save a new private configuration backup; never commit config.xml.
+- [x] Save a new private configuration backup (user-confirmed); never commit config.xml.
 - [ ] Capture post-correction WORKSTATIONS screenshot and confirm SOC web rule description.
+
+## Next: Windows Server
+
+Create DC01 on VMnet3 only, with static IP 10.10.20.10/24 and gateway 10.10.20.1. Confirm installation media, DNS design and AD domain before promotion. Add firewall exceptions only as justified.
 
 ## Later milestones
 
