@@ -1,6 +1,6 @@
 # Firewall validation plan
 
-All entries below are **NOT RUN**. Run tests after VM deployment on the correct network; record timestamp, source, destination, expected/actual result, rule hit and evidence. Use approved lab hosts only.
+The management HTTPS retest has passed; all other entries below remain **NOT RUN**. Run tests after VM deployment on the correct network; record timestamp, source, destination, expected/actual result, rule hit and evidence. Use approved lab hosts only.
 
 | Source | Destination / service | Expected outcome | Status |
 |---|---|---|---|
@@ -14,7 +14,7 @@ All entries below are **NOT RUN**. Run tests after VM deployment on the correct 
 | Server VM | 10.10.20.1 DNS; external HTTPS | Allow if services/NAT function | Not run |
 | SOC VM | 10.10.40.1 UDP/123 | Allow if NTP listening | Not run |
 | SOC VM | unauthorized routed private destination | Block and log | Not run |
-| Admin host | FW01 TCP/443 after hardening | Allow; verify fresh connection before disabling safeguards | Not run |
+| Admin host | FW01 TCP/443 after hardening | Allow; verify fresh connection before disabling safeguards | Passed: TCP/443 and fresh login (21 Dec); rule match not independently confirmed |
 | Non-admin management client | FW01 TCP/443 after hardening | Block; verify anti-lockout/default rules no longer bypass restriction | Not run |
 
 Check firewall logs, state table and service availability to distinguish a policy block from an absent service or OS firewall. Document IPv6 policy separately before calling the lab isolated.
