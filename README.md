@@ -4,7 +4,7 @@
 
 An ongoing VMware-based enterprise-style security lab, designed to develop practical skills in segmented network infrastructure, stateful firewall administration, identity management, endpoint monitoring and incident investigation.
 
-**Status:** active build — network foundations and initial IPv4 policies configured; management access retested and baseline backup saved; full enforcement testing pending. Last documented: 21 December 2026.
+**Status:** active build — network foundations configured; DC01 deployed, DNS checks passed, NTP synchronised and initial security auditing validated. Workstation onboarding and full policy enforcement testing pending. Last documented: 22 December 2026 (v0.3).
 
 ![Logical network architecture](architecture/network-topology.png)
 
@@ -25,7 +25,8 @@ An ongoing VMware-based enterprise-style security lab, designed to develop pract
 | Workstation DHCP and Kea selection | Configured; lease test pending | [04 — DHCP](docs/04-dhcp-configuration.md) |
 | IP/port aliases and initial routed policies | Configured; traffic tests pending | [05 — Firewall policies](docs/05-firewall-security-policies.md) |
 | Management hardening and baseline backup | Configured; HTTPS verified; negative tests pending | [Firewall baseline](docs/07-firewall-baseline.md) |
-| Windows Server and Active Directory | Planned | [Roadmap](docs/06-next-steps.md) |
+| Windows Server and Active Directory | Deployed; DNS, SYSVOL readiness and advertising verified | [08 — DC01 deployment](docs/08-active-directory-auditing-ntp.md) |
+| Security auditing and NTP | 4624 events observed; NTP and GPO-only Group Membership test passed; full GPO validation pending | [08 — Audit and time validation](docs/08-active-directory-auditing-ntp.md) |
 | Windows endpoints, Wazuh and monitoring | Planned | [Roadmap](docs/06-next-steps.md) |
 
 ## Evidence highlights
@@ -34,7 +35,9 @@ Initial management reachability was verified from Windows: four ICMP replies wit
 
 ![Server firewall policy](screenshots/firewall/06-servers-rules.png)
 
-The SERVERS policy contains a DNS exception, two disabled future Wazuh rules, a logged RFC1918 block, and a restricted HTTP/HTTPS pass rule. This screenshot demonstrates configured rule order, not proof of successful enforcement. See the [validation plan](testing/firewall-validation.md).
+This earlier SERVERS policy screenshot shows a DNS exception, two disabled future Wazuh rules, a logged RFC1918 block, and a restricted HTTP/HTTPS pass rule. A DC01-only NTP exception has since been added. This is evidence of configured rule order, not proof of full enforcement. See the [validation plan](testing/firewall-validation.md).
+
+DC01 passed DNS, SysVolCheck, NetLogons and Advertising diagnostics. Successful logon events were observed (4624). DC01 now uses pfSense for NTP, and a new GPO-only audit setting applied successfully. The original GPO auditing problem's root cause remains unconfirmed; see the [milestone record](docs/08-active-directory-auditing-ntp.md).
 
 ## Repository guide
 
