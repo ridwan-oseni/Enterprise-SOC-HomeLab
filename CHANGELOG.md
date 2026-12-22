@@ -1,5 +1,14 @@
 # Change history
 
+## 2026-12-22 — Active Directory and security auditing (v0.3)
+- Deployed Windows Server 2022 DC01, AD DS and DNS for the lab forest.
+- Verified DNS, SYSVOL readiness, NetLogons and Advertising diagnostics; recorded historical DFSR warnings for follow-up.
+- Created CyberLab OU structure and three fictional standard users.
+- Documented audit GPO troubleshooting, effective local audit settings and successful logon event 4624.
+- Configured restricted DC01-to-pfSense UDP/123 access and verified Windows time synchronisation.
+- Verified newly configured Group Membership auditing via GPO; original issue's root cause and full central audit baseline remain unconfirmed.
+- Planned single workstation domain join and Wazuh endpoint integration.
+
 ## 2026-12-21 — Firewall baseline (v0.2)
 - Restricted management LAN with explicit admin HTTPS access; disabled broad default IPv4/IPv6 pass rules.
 - Confirmed successful TCP/443 retest and fresh browser login.
