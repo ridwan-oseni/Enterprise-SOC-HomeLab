@@ -11,11 +11,22 @@
 - [x] Save a new private configuration backup (user-confirmed); never commit config.xml.
 - [ ] Capture post-correction WORKSTATIONS screenshot and confirm SOC web rule description.
 
-## Next: Windows Server
+## Historical plan: Windows Server
 
 Create DC01 on VMnet3 only, with static IP 10.10.20.10/24 and gateway 10.10.20.1. Confirm installation media, DNS design and AD domain before promotion. Add firewall exceptions only as justified.
 
-## Later milestones
+## Current milestone (27 December 2026)
+
+- [x] DC01 AD DS/DNS and WS01 domain join, secure channel and domain sign-in.
+- [x] WAZUH01 deployed, DC01 agent enrolled; Windows Security and Sysmon ingestion verified.
+- [x] SOC-001, SOC-002 and SOC-003 replay queries and alerts validated.
+- [ ] Restore/verify rolling windows and run live positive and negative controls.
+- [ ] Verify WS01 Wazuh enrolment, PowerShell 4104 and alert notifications.
+- [ ] SOC-004: domain account creation (Windows 4720), then privileged-group changes, service creation, discovery and log-clearing detections.
+
+See [Wazuh detection engineering](09-wazuh-detection-engineering.md).
+
+## Original planned deliverables
 
 | Stage | Planned deliverables |
 |---|---|
