@@ -4,7 +4,7 @@
 
 An ongoing VMware-based enterprise-style security lab, designed to develop practical skills in segmented network infrastructure, stateful firewall administration, identity management, endpoint monitoring and incident investigation.
 
-**Status:** active build — network foundations configured; DC01 deployed, DNS checks passed, NTP synchronised and initial security auditing validated. Workstation onboarding and full policy enforcement testing pending. Last documented: 22 December 2026 (v0.3).
+**Status:** active build — segmented network and AD foundation deployed; WS01 domain join verified; Wazuh 5.0.0 and DC01 telemetry operational; three custom monitors validated against historical lab events. Live rolling-window and negative-control tests pending. Last documented: 27 December 2026 (v0.4).
 
 ![Logical network architecture](architecture/network-topology.png)
 
@@ -27,7 +27,19 @@ An ongoing VMware-based enterprise-style security lab, designed to develop pract
 | Management hardening and baseline backup | Configured; HTTPS verified; negative tests pending | [Firewall baseline](docs/07-firewall-baseline.md) |
 | Windows Server and Active Directory | Deployed; DNS, SYSVOL readiness and advertising verified | [08 — DC01 deployment](docs/08-active-directory-auditing-ntp.md) |
 | Security auditing and NTP | 4624 events observed; NTP and GPO-only Group Membership test passed; full GPO validation pending | [08 — Audit and time validation](docs/08-active-directory-auditing-ntp.md) |
-| Windows endpoints, Wazuh and monitoring | Planned | [Roadmap](docs/06-next-steps.md) |
+| Windows endpoint | WS01 domain join, secure channel and domain sign-in verified | [09 — Monitoring milestone](docs/09-wazuh-detection-engineering.md) |
+| Wazuh and Sysmon telemetry | DC01 enrolled; Security and Sysmon records received | [09 — Monitoring milestone](docs/09-wazuh-detection-engineering.md) |
+| Detection engineering | SOC-001 to SOC-003 historical replay alerts validated | [Detection catalogue and evidence](docs/09-wazuh-detection-engineering.md) |
+
+## Detection engineering milestone (27 December 2026)
+
+| ID | Detection | Historical evidence | Severity |
+|---|---|---|---|
+| SOC-001 | Repeated Windows authentication failures | 6 failure findings; 1 alert | Medium |
+| SOC-002 | Successful login after repeated failures | 6 failure + 2 success findings; 1 alert | High |
+| SOC-003 | Encoded PowerShell execution | 1 Sysmon process creation event; 1 alert | Medium |
+
+[Read the queries, correlation logic and triage notes](docs/09-wazuh-detection-engineering.md). All activity was authorised and benign. Matching documents may not equal distinct attempts; live controls and continuous detection are pending.
 
 ## Evidence highlights
 

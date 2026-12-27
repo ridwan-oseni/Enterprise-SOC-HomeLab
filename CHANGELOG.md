@@ -1,5 +1,12 @@
 # Change history
 
+## 2026-12-27 — Wazuh and detection engineering (v0.4)
+- Verified WS01 domain join and deployed Wazuh 5.0.0 with DC01 agent enrolment; validated Windows Security and Sysmon event ingestion.
+- Scoped v5 agent traffic to TCP/1517 and configured Sysmon/PowerShell Operational collection on DC01.
+- Built SOC-001 repeated authentication failures, SOC-002 successful login after failures, and SOC-003 encoded PowerShell monitors; each generated a historical replay alert.
+- Added detection catalogue, query/trigger logic, triage considerations and transcribed alert evidence.
+- To confirm: live rolling-window/negative-control testing, WS01 telemetry, PowerShell 4104, full network isolation checks and notification delivery.
+
 ## 2026-12-22 — Active Directory and security auditing (v0.3)
 - Deployed Windows Server 2022 DC01, AD DS and DNS for the lab forest.
 - Verified DNS, SYSVOL readiness, NetLogons and Advertising diagnostics; recorded historical DFSR warnings for follow-up.
