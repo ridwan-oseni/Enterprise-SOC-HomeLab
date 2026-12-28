@@ -84,6 +84,34 @@ An encoded command can be legitimate. Examine process ancestry, command contents
 - Review the actual extraction query rather than the alert panel's generic “last 1 hour” label. Replace fixed ranges with `{{period_end}}||-5m` (SOC-001) or `-10m` (SOC-002/003), upper bound `{{period_end}}`, format `epoch_millis`.
 - Resource contention and intermittent connectivity were investigated on the 16 GB host. pfSense restart restored access; repeated e1000 transmit-hang messages on WAZUH01 indicate a network adapter/driver issue, but root cause is unconfirmed. No broad rule changes are justified by this evidence.
 - Next: verify rolling monitors, run fresh benign positive and negative controls, deduplicate findings as appropriate, confirm WS01 agent/PowerShell 4104 and notification delivery, then SOC-004 (domain account creation, Windows 4720, T1136.002).
-- Original alert screenshots are retained in the private implementation record; public evidence is transcribed. No credentials, enrolment tokens or private configuration backups are included.
+- Original alert screenshots are retained privately; selected redacted copies are now public in the evidence index. No credentials, enrolment tokens or private configuration backups are included.
 
 See [evidence index](../screenshots/README.md) and [MITRE ATT&CK technique catalogue](https://attack.mitre.org/).
+
+## Screenshot validation journal (v0.4.1)
+
+### Deployment
+- [01-dns-and-ad-port-tests](../screenshots/v04-endpoint-01-dns-and-ad-port-tests.png) — DNS resolution, AD service discovery and successful TCP connectivity tests.
+- [02-domain-join](../screenshots/v04-endpoint-02-domain-join.png) — Windows workstation reports PartOfDomain = True.
+- [11-dc01-wazuh-restricted-rule](../screenshots/v04-firewall-11-dc01-wazuh-restricted-rule.png) — Restricted TCP/1517 rule and older disabled Wazuh rules; configuration evidence.
+- [01-services-active](../screenshots/v04-wazuh-01-services-active.png) — Manager, indexer and dashboard systemd services report active.
+- [02-dashboard-before-enrolment](../screenshots/v04-wazuh-02-dashboard-before-enrolment.png) — Dashboard accessible before agent enrolment; zero agents is expected at this stage.
+- [03-agent-port-test](../screenshots/v04-wazuh-03-agent-port-test.png) — Agent TCP/1517 connection succeeds.
+- [04-agent-active](../screenshots/v04-wazuh-04-agent-active.png) — Dashboard reports one active Windows agent.
+- [05-normalized-agent-metadata](../screenshots/v04-wazuh-05-normalized-agent-metadata.png) — Normalized Windows agent telemetry, with identifiers obscured.
+
+### SOC-001–003 replay
+- [00-windows-4625-finding](../screenshots/v04-detections-00-windows-4625-finding.png) — Windows 4625 authentication failure and bad-password status.
+- [01a-soc-001-empty-rolling-window](../screenshots/v04-detections-01a-soc-001-empty-rolling-window.png) — Initial rolling-window extraction returns zero matches.
+- [01-soc-001-query-six-findings](../screenshots/v04-detections-01-soc-001-query-six-findings.png) — Fixed historical extraction returns six matching findings in one host/account bucket.
+- [01b-soc-001-trigger-config](../screenshots/v04-detections-01b-soc-001-trigger-config.png) — Per-bucket trigger threshold >=5 and medium severity, before preview.
+- [02-soc-001-medium-alert](../screenshots/v04-detections-02-soc-001-medium-alert.png) — One active medium-severity SOC-001 alert, zero errors.
+- [03-soc-002-event-timeline](../screenshots/v04-detections-03-soc-002-event-timeline.png) — Chronological 4625 failures followed by 4624 successes.
+- [04-soc-002-failure-aggregation](../screenshots/v04-detections-04-soc-002-failure-aggregation.png) — Eight total findings, six failures, with latest failure time.
+- [05-soc-002-success-aggregation](../screenshots/v04-detections-05-soc-002-success-aggregation.png) — Two success findings and latest success time.
+- [06-soc-002-trigger-preview](../screenshots/v04-detections-06-soc-002-trigger-preview.png) — High-severity correlation trigger returns the qualifying bucket.
+- [07-soc-002-high-alert](../screenshots/v04-detections-07-soc-002-high-alert.png) — SOC-002 high-severity alert generated.
+- [08-soc-003-findings-no-match](../screenshots/v04-detections-08-soc-003-findings-no-match.png) — Initial Findings search has no match; this motivated searching normalized events.
+- [09-soc-003-normalized-event-query](../screenshots/v04-detections-09-soc-003-normalized-event-query.png) — Sysmon event 1 query matches one record; exact encoded-command argument filter visible.
+- [10-soc-003-medium-alert](../screenshots/v04-detections-10-soc-003-medium-alert.png) — SOC-003 medium-severity query monitor alert generated.
+

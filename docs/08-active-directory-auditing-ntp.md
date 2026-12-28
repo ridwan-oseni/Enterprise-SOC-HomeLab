@@ -86,3 +86,16 @@ Effective result: Success. This demonstrates application of the tested GPO-only 
 - Configure endpoint auditing and Sysmon, forward events to Wazuh, and validate successful and failed logon detections before expanding.
 
 This record describes observed lab results; no credentials, DSRM passwords, machine identifiers or upstream public NTP peer addresses are included.
+
+
+## Evidence addendum — 28 December 2026
+
+Historical screenshots recovered from the implementation record. The later milestone confirmed WS01 domain join; see [09 — monitoring](09-wazuh-detection-engineering.md). Earlier pending items in this journal describe the state at that time.
+
+- [00-gpo-audit-before-fix](../screenshots/v04-active-directory-00-gpo-audit-before-fix.png) — Initial audit check: policy refresh succeeds, but three subcategories still show No Auditing.
+- [01-ou-structure](../screenshots/v04-active-directory-01-ou-structure.png) — AD organisational units and group structure.
+- [02-ntp-sync](../screenshots/v04-active-directory-02-ntp-sync.png) — Windows time service reconfigured and verification samples returned.
+- [03-gpo-audit-success](../screenshots/v04-active-directory-03-gpo-audit-success.png) — GPO-only Group Membership auditing reports Success after refresh.
+- [01-dns-and-ad-port-tests](../screenshots/v04-endpoint-01-dns-and-ad-port-tests.png) — DNS resolution, AD service discovery and successful TCP connectivity tests.
+- [02-domain-join](../screenshots/v04-endpoint-02-domain-join.png) — Windows workstation reports PartOfDomain = True.
+
