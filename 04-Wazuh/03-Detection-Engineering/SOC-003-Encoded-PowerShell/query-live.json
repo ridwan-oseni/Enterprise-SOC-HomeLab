@@ -1,0 +1,39 @@
+{
+  "size": 10,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.dataset": "sysmon"
+          }
+        },
+        {
+          "term": {
+            "event.code": "1"
+          }
+        },
+        {
+          "term": {
+            "process.name": "powershell.exe"
+          }
+        },
+        {
+          "term": {
+            "process.args": "-EncodedCommand"
+          }
+        },
+        {
+          "range": {
+            "@timestamp": {
+              "gte": "{{period_end}}||-10m",
+              "lte": "{{period_end}}",
+              "format": "epoch_millis"
+            }
+          }
+        }
+      ]
+    }
+  }
+}
