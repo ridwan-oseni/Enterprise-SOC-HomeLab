@@ -4,7 +4,7 @@
 
 An ongoing VMware-based enterprise-style security lab, designed to develop practical skills in segmented network infrastructure, stateful firewall administration, identity management, endpoint monitoring and incident investigation.
 
-**Status:** active build — segmented network and AD foundation deployed; WS01 domain join verified; Wazuh 5.0.0 and DC01 telemetry operational; three custom monitors validated against historical lab events. Live rolling-window and negative-control tests pending. Last documented: 27 December 2026 (v0.4).
+**Status:** active build — segmented network and AD foundation deployed; WS01 domain join verified; Wazuh 5.0.0 and DC01 telemetry operational; three custom monitors validated against historical lab events. Live rolling-window and negative-control tests pending. Last documented: 28 December 2026 (v0.4.1 evidence update).
 
 ![Logical network architecture](architecture/network-topology.png)
 
@@ -51,6 +51,38 @@ This earlier SERVERS policy screenshot shows a DNS exception, two disabled futur
 
 DC01 passed DNS, SysVolCheck, NetLogons and Advertising diagnostics. Successful logon events were observed (4624). DC01 now uses pfSense for NTP, and a new GPO-only audit setting applied successfully. The original GPO auditing problem's root cause remains unconfirmed; see the [milestone record](docs/08-active-directory-auditing-ntp.md).
 
+## Latest validation evidence — v0.4.1
+
+The following are selected redacted captures from the actual lab, not recreated screenshots. The full [27-image evidence journal](screenshots/README.md#milestone-v041--22-27-december-2026) covers setup, troubleshooting, enrolment, historical query tests and alert creation.
+
+### Identity and endpoint validation
+
+![03 gpo audit success](screenshots/v04-active-directory-03-gpo-audit-success.png)
+
+Group Membership audit policy applied successfully; earlier unsuccessful checks and NTP verification are retained in the evidence journal.
+
+### SIEM enrolment
+
+![04 agent active](screenshots/v04-wazuh-04-agent-active.png)
+
+One active Windows agent; WS01 agent enrolment remains pending.
+
+### Detection validation
+
+![02 soc 001 medium alert](screenshots/v04-detections-02-soc-001-medium-alert.png)
+
+SOC-001 — medium-severity alert after six matching historical failed-logon findings.
+
+![07 soc 002 high alert](screenshots/v04-detections-07-soc-002-high-alert.png)
+
+SOC-002 — high-severity correlation alert after six failure and two success findings.
+
+![10 soc 003 medium alert](screenshots/v04-detections-10-soc-003-medium-alert.png)
+
+SOC-003 — medium-severity alert on one Sysmon process creation record matching the encoded-command filter.
+
+These are historical laboratory replay results, not proof of live monitoring efficacy or compromise. See [detection logic and limitations](docs/09-wazuh-detection-engineering.md).
+
 ## Repository guide
 
 - [Architecture and addressing](architecture/ip-addressing.md)
@@ -63,3 +95,4 @@ DC01 passed DNS, SysVolCheck, NetLogons and Advertising diagnostics. Successful 
 Only selected, sanitised lab evidence is included. No passwords, configuration XML backups, agent keys or public IPs are intended for publication. Private virtual lab addressing is retained for reproducibility. All practical security testing is restricted to my authorised lab. This is a learning project, not a production implementation.
 
 [My cybersecurity portfolio](https://ridwan-oseni.github.io/PORTFOLIO/)
+

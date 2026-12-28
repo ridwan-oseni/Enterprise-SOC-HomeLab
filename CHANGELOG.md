@@ -1,5 +1,10 @@
 # Change history
 
+## 2026-12-28 — Screenshot evidence and validation journal (v0.4.1)
+- Published 27 selected, redacted screenshots from the 22–27 December milestones, including AD, NTP, endpoint domain join, restricted Wazuh connectivity, agent enrolment, troubleshooting, and SOC-001–003 query/alert evidence.
+- Linked evidence in the README, implementation documentation and screenshot index; preserved original captures privately.
+- Documentation-only update; historical results are unchanged. Live rolling-window tests and negative controls remain pending.
+
 ## 2026-12-27 — Wazuh and detection engineering (v0.4)
 - Verified WS01 domain join and deployed Wazuh 5.0.0 with DC01 agent enrolment; validated Windows Security and Sysmon event ingestion.
 - Scoped v5 agent traffic to TCP/1517 and configured Sysmon/PowerShell Operational collection on DC01.
@@ -31,3 +36,4 @@
 - Management LAN hardening and WAN review remain incomplete.
 
 This is a retrospective snapshot, not a claim that historical Git commits were made on each milestone date. Future changes can be recorded as the lab progresses.
+
