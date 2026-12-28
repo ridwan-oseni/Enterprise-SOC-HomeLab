@@ -1,0 +1,52 @@
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "term": {
+            "event.code": "4625"
+          }
+        },
+        {
+          "term": {
+            "event.action": "authentication-failure"
+          }
+        },
+        {
+          "range": {
+            "@timestamp": {
+              "gte": "2026-12-25T21:38:00Z",
+              "lte": "2026-12-25T21:43:00Z",
+              "format": "strict_date_optional_time"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "by_host_and_user": {
+      "composite": {
+        "size": 10,
+        "sources": [
+          {
+            "host": {
+              "terms": {
+                "field": "wazuh.agent.name"
+              }
+            }
+          },
+          {
+            "account": {
+              "terms": {
+                "field": "user.target.name"
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

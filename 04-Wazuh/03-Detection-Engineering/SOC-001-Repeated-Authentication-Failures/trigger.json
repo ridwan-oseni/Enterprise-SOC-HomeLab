@@ -1,0 +1,10 @@
+{
+  "buckets_path": {
+    "failures": "_count"
+  },
+  "parent_bucket_path": "by_host_and_user",
+  "script": {
+    "source": "params.failures >= 5",
+    "lang": "painless"
+  }
+}
