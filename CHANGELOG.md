@@ -1,5 +1,10 @@
 # Change history
 
+## 2026-12-28 — Chronological repository structure (v0.5)
+- Reorganised the public lab evidence by implementation phase, technology and SOC use case.
+- Preserved historical screenshots; added activity-level purpose, method, troubleshooting, lessons and query/trigger files.
+- Documentation restructure only; no further detection test claimed.
+
 ## 2026-12-28 — Screenshot evidence and validation journal (v0.4.1)
 - Published 27 selected, redacted screenshots from the 22–27 December milestones, including AD, NTP, endpoint domain join, restricted Wazuh connectivity, agent enrolment, troubleshooting, and SOC-001–003 query/alert evidence.
 - Linked evidence in the README, implementation documentation and screenshot index; preserved original captures privately.
@@ -36,4 +41,3 @@
 - Management LAN hardening and WAN review remain incomplete.
 
 This is a retrospective snapshot, not a claim that historical Git commits were made on each milestone date. Future changes can be recorded as the lab progresses.
-
