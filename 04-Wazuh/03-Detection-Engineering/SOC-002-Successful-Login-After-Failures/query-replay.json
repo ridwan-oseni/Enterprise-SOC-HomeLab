@@ -1,0 +1,87 @@
+{
+  "size": 0,
+  "track_total_hits": true,
+  "query": {
+    "bool": {
+      "filter": [
+        {
+          "terms": {
+            "event.code": [
+              "4625",
+              "4624"
+            ]
+          }
+        },
+        {
+          "range": {
+            "@timestamp": {
+              "gte": "2026-12-25T21:38:00Z",
+              "lte": "2026-12-25T21:48:00Z",
+              "format": "strict_date_optional_time"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "aggs": {
+    "by_host_domain_user": {
+      "composite": {
+        "size": 10,
+        "sources": [
+          {
+            "host": {
+              "terms": {
+                "field": "wazuh.agent.name"
+              }
+            }
+          },
+          {
+            "domain": {
+              "terms": {
+                "field": "user.target.domain"
+              }
+            }
+          },
+          {
+            "account": {
+              "terms": {
+                "field": "user.target.name"
+              }
+            }
+          }
+        ]
+      },
+      "aggs": {
+        "failed": {
+          "filter": {
+            "term": {
+              "event.code": "4625"
+            }
+          },
+          "aggs": {
+            "last_failure": {
+              "max": {
+                "field": "event.start"
+              }
+            }
+          }
+        },
+        "succeeded": {
+          "filter": {
+            "term": {
+              "event.code": "4624"
+            }
+          },
+          "aggs": {
+            "last_success": {
+              "max": {
+                "field": "event.start"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "buckets_path": {
+    "failed": "failed._count",
+    "succeeded": "succeeded._count",
+    "last_failure": "failed>last_failure",
+    "last_success": "succeeded>last_success"
+  },
+  "parent_bucket_path": "by_host_domain_user",
+  "script": {
+    "source": "params.failed >= 5 && params.succeeded >= 1 && params.last_success > params.last_failure",
+    "lang": "painless"
+  },
+  "gap_policy": "skip"
+}
